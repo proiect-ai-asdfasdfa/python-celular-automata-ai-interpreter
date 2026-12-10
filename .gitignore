@@ -15,3 +15,6 @@ __pycache__/
 venv/
 ENV/
 
+
+# Deliverable 3: dataset-urile generate (se pot regenera oricând cu run_deliverable3.py)
+data/datasets/

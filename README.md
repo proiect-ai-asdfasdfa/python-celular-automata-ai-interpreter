@@ -36,7 +36,7 @@ python-celular-automata-ai-interpreter/
 └── tests/                  # Teste și rezultate de referință (golden/)
 ```
 
-> **Notă:** Proiectul utilizează **exclusiv biblioteca standard Python** (`json`, `tkinter`, `random`, `copy`, `os`, `sys`). Nu necesită pachete externe instalate prin `pip`.
+> **Notă:** Simulatorul și GUI-ul (Deliverable 2) folosesc **exclusiv biblioteca standard Python** (`json`, `tkinter`, `random`, `copy`, `os`, `sys`). Doar experimentele din Deliverable 3 (`cellab/ml/`, `run_deliverable3.py`) au nevoie de `numpy`, `scikit-learn` și `matplotlib` (vezi `requirements.txt` și secțiunea 8).
 
 ---
 
@@ -148,3 +148,36 @@ python main.py --cli
 ```bash
 python -m unittest
 ```
+
+---
+
+## 8. Deliverable 3: Dataset de generații + rețea neuronală
+
+**Enunț:** *Building a dataset of generations and running a NN or RL experiment on it.*
+
+### Instalare și rulare
+```bash
+pip install -r requirements.txt     # numpy, scikit-learn, matplotlib
+python run_deliverable3.py          # tot pipeline-ul (câteva minute prima dată; dataset-urile rămân în cache)
+python run_deliverable3.py --quick  # variantă mică (~1 minut), pentru demonstrații
+python run_deliverable3.py --regenerate   # regenerează dataset-urile
+```
+Rezultatele apar în `results/deliverable3/`: `RAPORT.md` (tabele + grafice), `sumar.csv`, `metrici.json` și câte un folder per automat cu PNG-uri. Dataset-urile apar în `data/datasets/` (`.npz` + metadate `.json`). Codul nu face niciun apel la vreun LLM. Totul e reproductibil (seed 42).
+
+### Structura
+```text
+cellab/ml/
+├── configs/game_of_life.json  # Game of Life în formatul JSON existent (nu e în rădăcină, ca să nu schimbe lista din GUI)
+├── dataset.py    # Partea A: rulează simulatorul existent, salvează generațiile, etichetează comportamentul
+├── features.py   # perechi (t, t+1) -> (vecinătate 3x3 / 3 celule, starea următoare); split pe rulări
+├── train.py      # Partea B: baseline-uri, regresie logistică, MLP, rollout, tabelul complet al regulii, curba de învățare
+├── behavior.py   # Partea C: prezicerea comportamentului (stabil / ciclic / activ)
+└── plots.py      # graficele
+run_deliverable3.py   # o singură comandă pentru tot
+tests/test_ml.py      # verifică faptul că vecinătățile + tabelul regulii reproduc exact simulatorul
+```
+
+### Ce face
+* **Partea A:** 300 de rulări pentru fiecare automat (Game of Life 32×32, Brian's Brain 32×32, Rule 30 cu lățimea 64, toate cu margini wrap), densitate inițială aleatoare între 0,1 și 0,6, 50 de generații salvate. Pentru fiecare rulare se calculează eticheta *stabil* / *ciclic* (cu perioada) / *activ* pe primele 200 de generații, folosind hash-uri ale stărilor.
+* **Partea B:** o rețea MLP primește vecinătatea unei celule la generația *t* și prezice starea ei la *t+1*. Împărțirea în train/val/test se face pe rulări (70/15/15). Modelul e comparat cu două baseline-uri („celula nu se schimbă”, „clasa majoritară”) și cu o regresie logistică (model liniar). Evaluarea cuprinde: acuratețe, F1 per clasă, matrice de confuzie, rollout (rețeaua simulează singură 50 de generații), testarea pe **toate** vecinătățile posibile (512 pentru Life, 8 pentru Rule 30, 19.683 pentru Brian's Brain; răspunsul corect vine din simulator) și curba de învățare.
+* **Partea C:** prezicerea etichetei de comportament din starea inițială sau din primele 10 generații.

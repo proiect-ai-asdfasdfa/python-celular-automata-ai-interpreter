@@ -1,0 +1,38 @@
+{
+  "name": "Game of Life",
+  "neighborhood": "moore",
+  "boundary": "wrap",
+  "states": ["0", "1"],
+  "active_states": ["1"],
+  "dead_state": "0",
+  "symbols": {
+    "0": ". ",
+    "1": "■ "
+  },
+  "colors": {
+    "0": "#0F172A",
+    "1": "#22C55E"
+  },
+  "default_rows": 32,
+  "default_cols": 32,
+  "default_probabilities": [0.7, 0.3],
+  "transitions": [
+    {
+      "current_state": "1",
+      "neighbor_state": "1",
+      "counts": [2, 3],
+      "next_state": "1"
+    },
+    {
+      "current_state": "1",
+      "counts": "any",
+      "next_state": "0"
+    },
+    {
+      "current_state": "0",
+      "neighbor_state": "1",
+      "counts": [3],
+      "next_state": "1"
+    }
+  ]
+}

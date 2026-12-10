@@ -1,0 +1,23 @@
+automat,experiment,model,accuracy,balanced_accuracy,macro_f1,vecinatati_gresite_tabel_complet
+Game of Life,B: regula (t -> t+1),Baseline: celula nu se schimbă,0.8728529332260981,0.7471795844144745,0.7447064678320945,
+Game of Life,B: regula (t -> t+1),Baseline: clasa majoritară,0.8559900952101264,0.5,0.4612040211956062,
+Game of Life,B: regula (t -> t+1),Regresie logistică (liniar),0.8754292464951127,0.7486844577088214,0.748029075632513,312
+Game of Life,B: regula (t -> t+1),"MLP (64, 32)",1.0,1.0,1.0,0
+Brian's Brain,B: regula (t -> t+1),Baseline: celula nu se schimbă,0.8287484411366531,0.3111354805111565,0.3120478153576892,
+Brian's Brain,B: regula (t -> t+1),Baseline: clasa majoritară,0.8878752109050411,0.3333333333333333,0.3135359815367587,
+Brian's Brain,B: regula (t -> t+1),Regresie logistică (liniar),0.9828208257474208,0.9935504546729158,0.9509506118414053,3517
+Brian's Brain,B: regula (t -> t+1),"MLP (64, 32)",0.9999666553294787,0.9998089889786641,0.9998982079714045,13
+Rule 30,B: regula (t -> t+1),Baseline: celula nu se schimbă,0.5018611111111111,0.5018194572913788,0.5018168050003076,
+Rule 30,B: regula (t -> t+1),Baseline: clasa majoritară,0.5035486111111112,0.5,0.33490677148043285,
+Rule 30,B: regula (t -> t+1),Regresie logistică (liniar),0.7403333333333333,0.7403871872381788,0.7403319195848954,2
+Rule 30,B: regula (t -> t+1),"MLP (64, 32)",1.0,1.0,1.0,0
+Game of Life,C: comportament,Baseline: clasa majoritară,0.7333333333333333,0.3333333333333333,0.28205128205128205,
+Game of Life,C: comportament,Regresie logistică pe densitate,0.15555555555555556,0.2794612794612794,0.1537037037037037,
+Game of Life,C: comportament,MLP pe starea inițială,0.7111111111111111,0.3501683501683502,0.3311111111111111,
+Game of Life,C: comportament,MLP pe primele 10 generații,0.4444444444444444,0.3569023569023569,0.3168597887291172,
+Game of Life,C: comportament,MLP pe primele 50 generații,0.6666666666666666,0.6127946127946128,0.5260935143288085,
+Brian's Brain,C: comportament,Baseline: clasa majoritară,0.6888888888888889,0.3333333333333333,0.2719298245614035,
+Brian's Brain,C: comportament,Regresie logistică pe densitate,0.28888888888888886,0.2075268817204301,0.18888888888888888,
+Brian's Brain,C: comportament,MLP pe starea inițială,0.6888888888888889,0.3333333333333333,0.27555555555555555,
+Brian's Brain,C: comportament,MLP pe primele 10 generații,0.3333333333333333,0.3016129032258064,0.28194444444444444,
+Brian's Brain,C: comportament,MLP pe primele 50 generații,0.6222222222222222,0.48655913978494625,0.4741767962106945,

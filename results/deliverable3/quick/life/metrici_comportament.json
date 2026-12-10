@@ -1,0 +1,508 @@
+{
+  "automat": "Game of Life",
+  "parametri": {
+    "k_generations": 10,
+    "k_values": [
+      0,
+      5,
+      10,
+      25,
+      50
+    ],
+    "test_size": 0.15,
+    "val_size": 0.15
+  },
+  "orizont_etichete": 100,
+  "distributie_etichete": {
+    "stabil": 1,
+    "ciclic": 5,
+    "activ": 54
+  },
+  "degenerat": false,
+  "impartire": {
+    "train": 42,
+    "val": 9,
+    "test": 9,
+    "stratificat": false
+  },
+  "modele": {
+    "Baseline: clasa majoritară": {
+      "dimensiune_intrare": 1,
+      "train_accuracy": 0.8571428571428571,
+      "val": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 0.3333333333333333,
+        "per_clasa": {
+          "stabil": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "ciclic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "activ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 0.3333333333333333,
+        "per_clasa": {
+          "stabil": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "ciclic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "activ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9
+          ]
+        ]
+      },
+      "intrare": "densitate"
+    },
+    "Regresie logistică pe densitate": {
+      "dimensiune_intrare": 1,
+      "train_accuracy": 0.5,
+      "val": {
+        "accuracy": 0.5555555555555556,
+        "balanced_accuracy": 0.5555555555555556,
+        "macro_f1": 0.2380952380952381,
+        "per_clasa": {
+          "stabil": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "ciclic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "activ": {
+            "precision": 1.0,
+            "recall": 0.5555555555555556,
+            "f1": 0.7142857142857143,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            5
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.8888888888888888,
+        "balanced_accuracy": 0.8888888888888888,
+        "macro_f1": 0.3137254901960784,
+        "per_clasa": {
+          "stabil": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "ciclic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "activ": {
+            "precision": 1.0,
+            "recall": 0.8888888888888888,
+            "f1": 0.9411764705882353,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            8
+          ]
+        ]
+      },
+      "intrare": "densitate"
+    },
+    "MLP pe starea inițială": {
+      "dimensiune_intrare": 1024,
+      "train_accuracy": 1.0,
+      "val": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 0.3333333333333333,
+        "per_clasa": {
+          "stabil": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "ciclic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "activ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 0.3333333333333333,
+        "per_clasa": {
+          "stabil": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "ciclic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "activ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9
+          ]
+        ]
+      },
+      "intrare": "stare_initiala"
+    },
+    "MLP pe primele 10 generații": {
+      "dimensiune_intrare": 21,
+      "train_accuracy": 0.9761904761904762,
+      "val": {
+        "accuracy": 0.8888888888888888,
+        "balanced_accuracy": 0.8888888888888888,
+        "macro_f1": 0.3137254901960784,
+        "per_clasa": {
+          "stabil": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "ciclic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "activ": {
+            "precision": 1.0,
+            "recall": 0.8888888888888888,
+            "f1": 0.9411764705882353,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            8
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 0.3333333333333333,
+        "per_clasa": {
+          "stabil": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "ciclic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "activ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9
+          ]
+        ]
+      },
+      "intrare": "primele_10_generatii"
+    },
+    "MLP pe primele 50 generații": {
+      "dimensiune_intrare": 101,
+      "train_accuracy": 1.0,
+      "val": {
+        "accuracy": 0.6666666666666666,
+        "balanced_accuracy": 0.6666666666666666,
+        "macro_f1": 0.26666666666666666,
+        "per_clasa": {
+          "stabil": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "ciclic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "activ": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            6
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 0.3333333333333333,
+        "per_clasa": {
+          "stabil": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "ciclic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "activ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9
+          ]
+        ]
+      },
+      "intrare": "primele_50_generatii"
+    }
+  },
+  "curba_k_generatii": [
+    {
+      "k": 0,
+      "balanced_accuracy": 0.8888888888888888,
+      "macro_f1": 0.3137254901960784,
+      "accuracy": 0.8888888888888888
+    },
+    {
+      "k": 5,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 0.3333333333333333,
+      "accuracy": 1.0
+    },
+    {
+      "k": 10,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 0.3333333333333333,
+      "accuracy": 1.0
+    },
+    {
+      "k": 25,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 0.3333333333333333,
+      "accuracy": 1.0
+    },
+    {
+      "k": 50,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 0.3333333333333333,
+      "accuracy": 1.0
+    }
+  ],
+  "cel_mai_bun_pe_validare": "Baseline: clasa majoritară"
+}

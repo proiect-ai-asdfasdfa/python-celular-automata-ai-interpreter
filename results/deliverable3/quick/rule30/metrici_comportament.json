@@ -1,0 +1,23 @@
+{
+  "automat": "Rule 30",
+  "parametri": {
+    "k_generations": 10,
+    "k_values": [
+      0,
+      5,
+      10,
+      25,
+      50
+    ],
+    "test_size": 0.15,
+    "val_size": 0.15
+  },
+  "orizont_etichete": 100,
+  "distributie_etichete": {
+    "stabil": 0,
+    "ciclic": 0,
+    "activ": 60
+  },
+  "degenerat": true,
+  "explicatie": "Toate cele 60 rulări au eticheta „activ\" în primele 100 generații, deci nu există nimic de clasificat: orice model care spune mereu această etichetă are 100% acuratețe."
+}
